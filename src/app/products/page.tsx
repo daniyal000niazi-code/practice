@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -207,7 +207,7 @@ export default function ProductsPage() {
               {filteredProducts.map((product) => (
                 <Card key={product.id} className="overflow-hidden hover:shadow-lg transition-shadow">
                   <CardHeader className="p-0">
-                    <Link href={/products/}>
+                    <Link href={`/products/${product.id}`}>
                       <div className="aspect-square bg-muted flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity overflow-hidden relative">
                         <ProductImage images={product.images} name={product.name} fill />
                       </div>
@@ -215,14 +215,14 @@ export default function ProductsPage() {
                   </CardHeader>
                   <CardContent className="p-4">
                     <Badge variant="secondary" className="mb-2">{product.category}</Badge>
-                    <Link href={/products/}>
+                    <Link href={`/products/${product.id}`}>
                       <CardTitle className="text-lg mb-2 hover:text-primary transition-colors line-clamp-2">{product.name}</CardTitle>
                     </Link>
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
                     <div className="flex items-center justify-between">
                       <p className="text-2xl font-bold">PKR {product.price.toLocaleString()}</p>
                       <Badge variant={product.stock > 0 ? 'default' : 'destructive'}>
-                        {product.stock > 0 ? ${product.stock} in stock : 'Out of stock'}
+                        {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
                       </Badge>
                     </div>
                   </CardContent>
@@ -239,21 +239,21 @@ export default function ProductsPage() {
                 <Card key={product.id} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-4">
                     <div className="flex gap-4">
-                      <Link href={/products/} className="flex-shrink-0">
+                      <Link href={`/products/${product.id}`} className="flex-shrink-0">
                         <div className="w-24 h-24 bg-muted rounded-md flex items-center justify-center hover:opacity-90 transition-opacity overflow-hidden relative">
                           <ProductImage images={product.images} name={product.name} fill />
                         </div>
                       </Link>
                       <div className="flex-1 min-w-0">
                         <Badge variant="secondary" className="mb-2">{product.category}</Badge>
-                        <Link href={/products/}>
+                        <Link href={`/products/${product.id}`}>
                           <h3 className="text-lg font-semibold hover:text-primary transition-colors line-clamp-1">{product.name}</h3>
                         </Link>
                         <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{product.description}</p>
                         <div className="flex items-center gap-4 mt-3">
                           <p className="text-2xl font-bold">PKR {product.price.toLocaleString()}</p>
                           <Badge variant={product.stock > 0 ? 'default' : 'destructive'}>
-                            {product.stock > 0 ? ${product.stock} in stock : 'Out of stock'}
+                           {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
                           </Badge>
                         </div>
                       </div>
